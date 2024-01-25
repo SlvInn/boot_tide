@@ -76,6 +76,7 @@ function out  = circ_stat(fname,varargin)
 end
 
 
+
 %% Circ Stat funtions 
 function mu = circ_mean(alpha, w, dim)
 %
@@ -109,6 +110,7 @@ function mu = circ_mean(alpha, w, dim)
     end
 
     % compute weighted sum of cos and sin of angles
+    nansum = @(x,dim) sum(x(~isnan(sum(x,dim+1))));
     r = nansum(w.*exp(1i*alpha),dim);
 
     % obtain mean by
@@ -606,6 +608,7 @@ function r = circ_r(alpha, w, d, dim)
     end
 
     % compute weighted sum of cos and sin of angles
+    nansum = @(x,dim) sum(x(~isnan(sum(x,dim+1))));
     r = nansum(w.*exp(1i*alpha),dim);
 
     % obtain length 
