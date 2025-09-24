@@ -6,7 +6,7 @@ function options = set_options(function_name,varargin)
 % adapted from SLMtools by John D'Errico (2009)
 % 2014-09-14, modified 2022-07-22
 % 
-    % if we d'ont have optional inputs or the options are in a structure
+   % if we d'ont have optional inputs or the options are in a structure
    if (nargin==1) || ~isstruct(varargin{1}) 
       defaults = set_default(function_name);
         
